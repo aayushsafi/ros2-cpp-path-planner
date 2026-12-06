@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  core:
+    name: Planner library + unit tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S core -B core/build
+      - name: Build
+        run: cmake --build core/build
+      - name: Unit tests
+        run: ctest --test-dir core/build --output-on-failure
+
+  ros2:
+    name: ROS 2 Jazzy package
+    runs-on: ubuntu-24.04
+    container: ros:jazzy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ws/src/ros2-cpp-path-planner
+      - name: Install colcon
+        run: apt-get update && apt-get install -y python3-colcon-common-extensions
+      - name: Build with colcon
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          cd ws
+          colcon build --event-handlers console_direct+

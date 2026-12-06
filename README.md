@@ -1,4 +1,5 @@
 # A* Path Planner and Path Follower in C++ for ROS 2
+[![CI](https://github.com/aayushsafi/ros2-cpp-path-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/aayushsafi/ros2-cpp-path-planner/actions/workflows/ci.yml)
 
 A mobile-robot navigation stack written from scratch in **C++17**: an A* grid planner with obstacle inflation, a pure-pursuit path follower, and a LiDAR safety stop, running as **ROS 2 Jazzy** nodes on a simulated robot in Gazebo Harmonic. The map comes from my earlier [SLAM project](https://github.com/aayushsafi/ros2-lidar-slam-nav2).
 
