@@ -93,3 +93,16 @@ docs/                     images
 
 ---
 Built by Aayush Safi as a self-study project alongside an M.Sc. in Information Technology at TH OWL, Germany.
+
+## Run with Docker
+
+No ROS installation needed. The image builds the library, runs the unit tests and builds the ROS 2 package.
+
+```bash
+docker build -t ros2-cpp-path-planner .
+mkdir -p out
+docker run --rm -v "$PWD/out:/out" ros2-cpp-path-planner
+```
+
+This plans a path on the included map and writes `out/path.ppm`.
+For a shell with ROS 2 Jazzy and the package sourced: `docker run -it --rm ros2-cpp-path-planner bash`

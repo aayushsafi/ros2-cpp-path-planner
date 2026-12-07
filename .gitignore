@@ -3,3 +3,4 @@ install/
 log/
 *.ppm
 __pycache__/
+out/

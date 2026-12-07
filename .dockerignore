@@ -1,0 +1,6 @@
+.git
+core/build
+build
+install
+log
+*.ppm
