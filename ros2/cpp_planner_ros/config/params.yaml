@@ -1,0 +1,12 @@
+# Parameters for planner.launch.py (values are the defaults in the C++ code)
+planner_node:
+  ros__parameters:
+    robot_radius: 0.33     # m, walls are inflated by this much
+
+follower_node:
+  ros__parameters:
+    lookahead: 0.4         # m, pure-pursuit lookahead distance
+    max_speed: 0.25        # m/s
+    max_turn: 1.0          # rad/s
+    stop_distance: 0.5     # m, LiDAR safety stop (measured from the LiDAR)
+    goal_tolerance: 0.1    # m

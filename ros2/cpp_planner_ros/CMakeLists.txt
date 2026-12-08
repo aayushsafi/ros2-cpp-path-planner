@@ -26,4 +26,5 @@ add_executable(follower_node src/follower_node.cpp)
 ament_target_dependencies(follower_node rclcpp nav_msgs geometry_msgs sensor_msgs tf2 tf2_ros)
 
 install(TARGETS planner_node follower_node DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
 ament_package()

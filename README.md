@@ -67,8 +67,7 @@ cmake -S . -B build && cmake --build build
 ```bash
 cd ~/planner_ws && colcon build && source install/setup.bash
 # simulation + map server + AMCL from the SLAM project, then:
-ros2 run cpp_planner_ros planner_node  --ros-args -p use_sim_time:=true
-ros2 run cpp_planner_ros follower_node --ros-args -p use_sim_time:=true
+ros2 launch cpp_planner_ros planner.launch.py   # both nodes; settings in config/params.yaml
 ```
 Send a goal with **2D Goal Pose** in RViz (add a Path display on `/planned_path`), or:
 ```bash
